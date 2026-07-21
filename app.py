@@ -16,406 +16,247 @@ st.set_page_config(
 )
 
 # ============================================
-# DARK MODE CSS - Sleek Professional Dark Theme
+# DARK MODE CSS - Clean & Visible
 # ============================================
 st.markdown("""
     <style>
-        /* ===== GLOBAL DARK THEME ===== */
-        .stApp {
-            background-color: #0a0e17 !important;
-        }
-        .main {
-            background-color: #0a0e17 !important;
-            padding: 0 15px;
-        }
+        .stApp { background-color: #0a0e17 !important; }
+        .main { background-color: #0a0e17 !important; padding: 0 10px; }
         
-        /* Scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0a0e17;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #2d3748;
-            border-radius: 3px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #4a5568;
-        }
-        
-        /* ===== MAIN TITLE ===== */
         .main-title {
-            font-size: 36px !important;
+            font-size: 28px !important;
             font-weight: 700 !important;
             color: #ffffff !important;
             margin-bottom: 2px !important;
-            letter-spacing: -0.5px;
         }
-        .main-title .highlight {
-            color: #63b3ed !important;
-        }
+        .main-title .highlight { color: #63b3ed !important; }
         
         .sub-title {
-            font-size: 16px !important;
+            font-size: 14px !important;
             color: #a0aec0 !important;
             margin-top: 0 !important;
-            font-weight: 400 !important;
         }
-        .sub-title strong {
-            color: #63b3ed !important;
-            font-weight: 600 !important;
-        }
+        .sub-title strong { color: #63b3ed !important; }
         
-        /* ===== SECTION HEADERS ===== */
         .section-header {
-            font-size: 22px !important;
+            font-size: 18px !important;
             font-weight: 600 !important;
             color: #ffffff !important;
-            margin: 30px 0 15px 0 !important;
-            padding-bottom: 10px !important;
+            margin: 20px 0 12px 0 !important;
+            padding-bottom: 8px !important;
             border-bottom: 2px solid #2d3748 !important;
-            letter-spacing: -0.3px;
         }
-        .section-header .icon {
-            margin-right: 8px;
-        }
+        .section-header .icon { margin-right: 6px; }
         
         .subsection-header {
-            font-size: 16px !important;
+            font-size: 14px !important;
             font-weight: 600 !important;
             color: #e2e8f0 !important;
-            margin: 15px 0 10px 0 !important;
+            margin: 10px 0 8px 0 !important;
         }
         
-        /* ===== METRIC CARDS - Dark ===== */
         .metric-card {
             background: #141c2b;
-            padding: 18px 12px;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            padding: 12px 8px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
             text-align: center;
-            margin: 4px 0;
+            margin: 3px 0;
             border: 1px solid #1a2332;
-            transition: all 0.3s ease;
-        }
-        .metric-card:hover {
-            border-color: #2d3748;
-            box-shadow: 0 6px 30px rgba(0,0,0,0.4);
-            transform: translateY(-2px);
         }
         .metric-card .value {
-            font-size: 28px;
+            font-size: 22px;
             font-weight: 700;
             color: #ffffff;
         }
         .metric-card .label {
-            font-size: 12px;
+            font-size: 10px;
             color: #a0aec0;
-            margin-top: 4px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            font-weight: 500;
-        }
-        .metric-card .delta {
-            font-size: 12px;
-            color: #48bb78;
             margin-top: 2px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
         }
+        .metric-card .delta { font-size: 11px; color: #48bb78; margin-top: 2px; }
         
-        /* Colored accents for metric values */
         .value-purple { color: #b794f4 !important; }
         .value-green { color: #68d391 !important; }
         .value-red { color: #fc8181 !important; }
         .value-yellow { color: #f6ad55 !important; }
         .value-blue { color: #63b3ed !important; }
         
-        /* ===== EXECUTIVE SUMMARY BOXES - Dark ===== */
         .exec-box {
-            padding: 16px 18px;
-            border-radius: 12px;
+            padding: 12px 14px;
+            border-radius: 10px;
             border: 1px solid #1a2332;
-            margin: 4px 0;
+            margin: 3px 0;
             background: #141c2b;
         }
         .exec-box h4 {
-            font-size: 14px !important;
+            font-size: 13px !important;
             font-weight: 600 !important;
-            margin-bottom: 6px !important;
+            margin-bottom: 4px !important;
             color: #ffffff !important;
         }
-        .exec-box ul {
-            padding-left: 18px !important;
-            margin: 0 !important;
-        }
+        .exec-box ul { padding-left: 16px !important; margin: 0 !important; }
         .exec-box li {
-            font-size: 13px !important;
-            margin: 3px 0 !important;
+            font-size: 12px !important;
+            margin: 2px 0 !important;
             color: #cbd5e0 !important;
         }
-        .exec-box li b {
-            color: #63b3ed !important;
-            font-weight: 600 !important;
-        }
+        .exec-box li b { color: #63b3ed !important; }
         
         .exec-success { border-left: 3px solid #48bb78; }
         .exec-warning { border-left: 3px solid #f6ad55; }
         .exec-info { border-left: 3px solid #63b3ed; }
         
-        /* ===== DROP CARDS - Dark ===== */
         .drop-card {
-            padding: 10px 14px;
-            border-radius: 8px;
-            margin: 5px 0;
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin: 4px 0;
             border: 1px solid #1a2332;
             background: #141c2b;
-            font-size: 13px;
+            font-size: 12px;
             color: #cbd5e0;
         }
-        .drop-card b {
-            color: #ffffff;
-            font-weight: 600;
-        }
+        .drop-card b { color: #ffffff; }
         .drop-card-high { border-left: 3px solid #fc8181; }
         .drop-card-medium { border-left: 3px solid #f6ad55; }
         .drop-card-low { border-left: 3px solid #48bb78; }
         
-        /* ===== INSIGHT CARDS - Dark ===== */
         .insight-card {
-            padding: 10px 16px;
-            border-radius: 8px;
-            margin: 6px 0;
+            padding: 8px 14px;
+            border-radius: 6px;
+            margin: 4px 0;
             background: #141c2b;
             border: 1px solid #1a2332;
-            font-size: 13px;
+            font-size: 12px;
             color: #cbd5e0;
         }
-        .insight-card b {
-            color: #63b3ed;
-            font-weight: 600;
-        }
-        .insight-warning {
-            border-color: #f6ad55;
-            background: #1a1a0e;
-        }
-        .insight-warning b {
-            color: #f6ad55;
-        }
-        .insight-success {
-            border-color: #48bb78;
-            background: #0e1a12;
-        }
-        .insight-success b {
-            color: #48bb78;
-        }
+        .insight-card b { color: #63b3ed; }
+        .insight-warning { border-color: #f6ad55; background: #1a1a0e; }
+        .insight-warning b { color: #f6ad55; }
+        .insight-success { border-color: #48bb78; background: #0e1a12; }
+        .insight-success b { color: #48bb78; }
         
-        /* ===== RECOMMENDATION CARDS - Dark ===== */
         .rec-card {
-            padding: 8px 14px;
-            border-radius: 8px;
-            margin: 4px 0;
+            padding: 6px 12px;
+            border-radius: 6px;
+            margin: 3px 0;
             background: #0e1a2b;
             border: 1px solid #1a2a3a;
-            font-size: 13px;
+            font-size: 12px;
             color: #63b3ed;
         }
-        .rec-card b {
-            color: #63b3ed;
-            font-weight: 600;
-        }
+        .rec-card b { color: #63b3ed; }
         
-        /* ===== GENERAL TEXT - Dark ===== */
         .stMarkdown, .stMarkdown p, .stMarkdown li {
             color: #cbd5e0 !important;
-            font-size: 14px !important;
-            line-height: 1.6 !important;
+            font-size: 13px !important;
+            line-height: 1.5 !important;
         }
+        .stTitle, .stHeader, .stSubheader { color: #ffffff !important; }
+        .stMetric label, .stMetric .label { color: #a0aec0 !important; }
+        .stMetric .value { color: #ffffff !important; }
+        .stCaption { color: #4a5568 !important; font-size: 11px !important; }
         
-        .stTitle, .stHeader, .stSubheader {
-            color: #ffffff !important;
-        }
-        
-        .stMetric label, .stMetric .label {
-            color: #a0aec0 !important;
-        }
-        .stMetric .value {
-            color: #ffffff !important;
-        }
-        
-        .stCaption {
-            color: #4a5568 !important;
-        }
-        
-        /* ===== DIVIDER ===== */
         hr {
             border: none !important;
             height: 1px !important;
             background: linear-gradient(90deg, #1a2332 0%, #2d3748 50%, #1a2332 100%) !important;
-            margin: 25px 0 !important;
+            margin: 15px 0 !important;
         }
         
-        /* ===== DATAFRAME - Dark ===== */
         .dataframe {
             color: #cbd5e0 !important;
             background-color: #0a0e17 !important;
+            font-size: 12px !important;
         }
         .dataframe th {
             background: #141c2b !important;
             color: #ffffff !important;
             font-weight: 600 !important;
             border-bottom: 2px solid #2d3748 !important;
-            padding: 10px 12px !important;
+            padding: 6px 8px !important;
         }
         .dataframe td {
             color: #cbd5e0 !important;
             background-color: #0a0e17 !important;
-            padding: 8px 12px !important;
             border-bottom: 1px solid #1a2332 !important;
+            padding: 4px 8px !important;
         }
-        .dataframe tr:hover td {
-            background-color: #141c2b !important;
-        }
+        .dataframe tr:hover td { background-color: #141c2b !important; }
         
-        /* ===== SIDEBAR - Dark ===== */
-        .sidebar .sidebar-content {
-            background-color: #0a0e17 !important;
-        }
-        .sidebar .sidebar-content * {
-            color: #cbd5e0 !important;
-        }
-        .sidebar .sidebar-content .stSelectbox label,
-        .sidebar .sidebar-content .stMultiSelect label {
-            color: #a0aec0 !important;
-        }
+        .sidebar .sidebar-content { background-color: #0a0e17 !important; }
+        .sidebar .sidebar-content * { color: #cbd5e0 !important; font-size: 13px !important; }
         
-        /* ===== EXPANDER / TOGGLE - Dark ===== */
         .streamlit-expanderHeader {
-            font-size: 14px !important;
+            font-size: 13px !important;
             font-weight: 600 !important;
             color: #e2e8f0 !important;
             background-color: #141c2b !important;
-            border-radius: 8px !important;
+            border-radius: 6px !important;
             border: 1px solid #1a2332 !important;
-            padding: 8px 14px !important;
-        }
-        .streamlit-expanderHeader:hover {
-            background-color: #1a2332 !important;
+            padding: 6px 12px !important;
         }
         .streamlit-expanderContent {
             background-color: #0a0e17 !important;
             border: 1px solid #1a2332 !important;
             border-top: none !important;
-            border-radius: 0 0 8px 8px !important;
-            padding: 12px !important;
+            border-radius: 0 0 6px 6px !important;
+            padding: 10px !important;
         }
         
-        /* ===== TABS - Dark ===== */
-        .stTabs [data-baseweb="tab-list"] {
-            gap: 4px;
-        }
-        .stTabs [data-baseweb="tab"] {
-            color: #a0aec0 !important;
-            font-weight: 500 !important;
-            background-color: #141c2b !important;
-            border-radius: 6px 6px 0 0 !important;
-            padding: 8px 16px !important;
-            font-size: 13px !important;
-            border: 1px solid #1a2332 !important;
-            border-bottom: none !important;
-        }
-        .stTabs [data-baseweb="tab"][aria-selected="true"] {
-            background-color: #1a2332 !important;
-            color: #63b3ed !important;
-            border-bottom: 2px solid #63b3ed !important;
-        }
-        
-        /* ===== BUTTONS - Dark ===== */
         .stButton button {
             background: #2b6cb0 !important;
             color: white !important;
             border: none !important;
             border-radius: 6px !important;
-            padding: 8px 20px !important;
+            padding: 6px 16px !important;
             font-weight: 500 !important;
-            font-size: 13px !important;
-            transition: all 0.3s ease;
+            font-size: 12px !important;
         }
-        .stButton button:hover {
-            background: #3182ce !important;
-            box-shadow: 0 4px 20px rgba(43, 108, 176, 0.3) !important;
-        }
-        
         .stDownloadButton button {
             background: #276749 !important;
             color: white !important;
             border: none !important;
             border-radius: 6px !important;
-            padding: 8px 20px !important;
+            padding: 6px 16px !important;
             font-weight: 500 !important;
-            font-size: 13px !important;
-        }
-        .stDownloadButton button:hover {
-            background: #2f855a !important;
-            box-shadow: 0 4px 20px rgba(56, 161, 105, 0.3) !important;
+            font-size: 12px !important;
         }
         
-        /* ===== MULTISELECT / DROPDOWN - Dark ===== */
-        .stSelectbox label, .stMultiSelect label {
-            color: #a0aec0 !important;
-            font-weight: 500 !important;
-            font-size: 13px !important;
-        }
-        .stSelectbox div, .stMultiSelect div {
-            color: #cbd5e0 !important;
-            background-color: #141c2b !important;
-        }
-        
-        /* ===== ALERT - Dark ===== */
         .stAlert {
             background-color: #141c2b !important;
             color: #cbd5e0 !important;
             border-left: 3px solid #63b3ed !important;
+            font-size: 13px !important;
         }
-        .stAlert p {
-            color: #cbd5e0 !important;
-        }
+        .stAlert p { color: #cbd5e0 !important; }
         
-        /* ===== INFO NOTE ===== */
-        .info-note {
-            background: #141c2b;
-            padding: 10px 14px;
-            border-radius: 8px;
-            border: 1px solid #1a2332;
-            color: #a0aec0;
-            font-size: 13px;
-        }
-        
-        /* ===== SIDEBAR HEADER ===== */
-        .sidebar .sidebar-content .stSidebarHeader {
-            color: #ffffff !important;
-        }
-        
-        /* ===== FILE UPLOADER ===== */
         .stFileUploader {
             background-color: #141c2b !important;
             border: 2px dashed #2d3748 !important;
-            border-radius: 8px !important;
+            border-radius: 6px !important;
         }
-        .stFileUploader:hover {
-            border-color: #63b3ed !important;
-        }
+        .stFileUploader:hover { border-color: #63b3ed !important; }
         
-        /* ===== SUCCESS MESSAGE ===== */
-        .stSuccess {
-            background-color: #0e1a12 !important;
-            color: #48bb78 !important;
-            border-color: #48bb78 !important;
-        }
-        
-        /* ===== CHART CONTAINERS ===== */
+        /* Make charts responsive */
         .plotly-container {
-            background-color: transparent !important;
+            width: 100% !important;
+        }
+        .js-plotly-plot {
+            width: 100% !important;
+        }
+        
+        /* Fix for small screens */
+        @media (max-width: 768px) {
+            .main-title { font-size: 22px !important; }
+            .sub-title { font-size: 12px !important; }
+            .section-header { font-size: 16px !important; }
+            .metric-card .value { font-size: 18px !important; }
+            .metric-card .label { font-size: 9px !important; }
+            .exec-box { padding: 8px 10px !important; }
+            .exec-box li { font-size: 11px !important; }
         }
     </style>
 """, unsafe_allow_html=True)
@@ -504,7 +345,7 @@ def conversion_by(data, col, min_samples=1):
     result['Dropped'] = result['Total'] - result['Confirmed']
     result['Conversion_Rate'] = (result['Confirmed'] / result['Total'] * 100).round(1)
     result = result[result['Total'] >= min_samples]
-    return result.sort_values('Conversion_Rate', ascending=False)
+    return result
 
 def categorize_reason(row):
     text = f"{row.get('Coach Reason','')} {row.get('Coach Remarks','')}".lower()
@@ -568,12 +409,12 @@ letter_yes = len(f[f['Letter_Clean'] == 'Yes']) if 'Letter_Clean' in f.columns e
 # HEADER
 # ============================================
 st.markdown("""
-    <div style="margin-bottom: 10px;">
+    <div style="margin-bottom: 5px;">
         <h1 class="main-title">🎓 <span class="highlight">Admissions Funnel Dashboard</span></h1>
         <p class="sub-title">
-            Analyzing <strong>{}</strong> applications · 
-            <strong>{}</strong> schools · 
-            <strong>{}</strong> teams
+            📊 <strong>{}</strong> applications · 
+            🏫 <strong>{}</strong> schools · 
+            👥 <strong>{}</strong> teams
         </p>
     </div>
 """.format(
@@ -595,7 +436,7 @@ with col1:
     st.markdown(f"""
     <div class="metric-card">
         <div class="value value-purple">📝 {total_apps}</div>
-        <div class="label">Total Applications</div>
+        <div class="label">Total</div>
     </div>
     """, unsafe_allow_html=True)
 
@@ -627,7 +468,7 @@ with col5:
     st.markdown(f"""
     <div class="metric-card">
         <div class="value value-blue">{conv_rate}%</div>
-        <div class="label">🎯 Conversion Rate</div>
+        <div class="label">🎯 Conversion</div>
         <div class="delta">↑ {conv_rate}%</div>
     </div>
     """, unsafe_allow_html=True)
@@ -657,7 +498,7 @@ with col2:
         <h4>⚠️ Critical Issues</h4>
         <ul>
             <li><b>52%</b> Don't Take Test</li>
-            <li><b>17.3%</b> Coach Performance Gap</li>
+            <li><b>17.3%</b> Coach Gap</li>
             <li><b>10</b> Students Pending 60+ Days</li>
         </ul>
     </div>
@@ -680,7 +521,7 @@ st.divider()
 # ============================================
 # SECTION 3: FUNNEL ANALYSIS
 # ============================================
-st.markdown('<h2 class="section-header"><span class="icon">🔽</span> Funnel Analysis — Where Students Drop</h2>', unsafe_allow_html=True)
+st.markdown('<h2 class="section-header"><span class="icon">🔽</span> Funnel Analysis</h2>', unsafe_allow_html=True)
 
 col1, col2 = st.columns([2, 1])
 
@@ -691,18 +532,19 @@ with col1:
     funnel_df = pd.DataFrame({'Stage': stages, 'Count': stage_counts})
     
     fig = px.funnel(funnel_df, x='Count', y='Stage', 
-                    title='Student Journey: Registration to Confirmation')
+                    title='Student Journey')
     fig.update_traces(
         marker=dict(color='#2b6cb0', line=dict(width=2, color='#0a0e17')), 
         textinfo='value+percent total',
         textfont=dict(color='#ffffff', size=13)
     )
     fig.update_layout(
-        height=400,
+        height=350,
         paper_bgcolor='rgba(10,14,23,0)',
         plot_bgcolor='rgba(10,14,23,0)',
         font=dict(color='#cbd5e0', size=12),
-        title_font=dict(color='#ffffff', size=16)
+        title_font=dict(color='#ffffff', size=15),
+        margin=dict(l=20, r=20, t=40, b=20)
     )
     st.plotly_chart(fig, use_container_width=True)
 
@@ -741,62 +583,96 @@ with col2:
 st.divider()
 
 # ============================================
-# SECTION 4: SCHOOL & COACH PERFORMANCE
+# SECTION 4: SCHOOL, TEAM & COACH - CLEAN & VISIBLE
 # ============================================
-st.markdown('<h2 class="section-header"><span class="icon">🏫</span> School & Coach Performance</h2>', unsafe_allow_html=True)
+st.markdown('<h2 class="section-header"><span class="icon">🏫</span> Performance</h2>', unsafe_allow_html=True)
 
+# School Performance
+st.markdown('<p class="subsection-header">🏫 School Performance</p>', unsafe_allow_html=True)
+if "School" in f.columns:
+    school_perf = conversion_by(f, "School")
+    if len(school_perf) > 0:
+        school_perf = school_perf.sort_values('Confirmed', ascending=False)
+        
+        # Use horizontal bar chart for better label visibility
+        fig = px.bar(school_perf, x='Confirmed', y='School',
+                     color='Confirmed', color_continuous_scale='Blues',
+                     text='Confirmed', title='Confirmed Students by School',
+                     orientation='h')
+        fig.update_traces(textposition='outside', texttemplate='%{text}',
+                        marker=dict(line=dict(width=1, color='#0a0e17')))
+        fig.update_layout(height=300,
+                         paper_bgcolor='rgba(10,14,23,0)',
+                         plot_bgcolor='rgba(10,14,23,0)',
+                         font=dict(color='#cbd5e0', size=12),
+                         title_font=dict(color='#ffffff', size=14),
+                         xaxis_title='Confirmed Students',
+                         yaxis_title='',
+                         margin=dict(l=10, r=10, t=30, b=10),
+                         showlegend=False)
+        st.plotly_chart(fig, use_container_width=True)
+        
+        top = school_perf.iloc[0]
+        st.caption(f"🏆 Top School: **{top['School']}** with **{top['Confirmed']}** confirmed students")
+
+st.divider()
+
+# Team & Coach - 2 columns
 col1, col2 = st.columns(2)
 
 with col1:
-    st.markdown('<p class="subsection-header">School Performance</p>', unsafe_allow_html=True)
-    if "School" in f.columns:
-        school_perf = conversion_by(f, "School")
-        if len(school_perf) > 0:
-            fig = px.bar(school_perf, x='School', y='Conversion_Rate',
-                         color='Conversion_Rate', color_continuous_scale='RdYlGn',
-                         text='Conversion_Rate', title='Conversion Rate by School')
-            fig.update_traces(textposition='outside', texttemplate='%{text}%',
+    st.markdown('<p class="subsection-header">👥 Team Performance</p>', unsafe_allow_html=True)
+    if "Team" in f.columns:
+        team_perf = conversion_by(f, "Team")
+        if len(team_perf) > 0:
+            team_perf = team_perf.sort_values('Confirmed', ascending=False)
+            
+            fig = px.bar(team_perf, x='Confirmed', y='Team',
+                         color='Confirmed', color_continuous_scale='Greens',
+                         text='Confirmed', title='Confirmed Students by Team',
+                         orientation='h')
+            fig.update_traces(textposition='outside', texttemplate='%{text}',
                             marker=dict(line=dict(width=1, color='#0a0e17')))
-            fig.update_layout(height=380,
+            fig.update_layout(height=250,
                              paper_bgcolor='rgba(10,14,23,0)',
                              plot_bgcolor='rgba(10,14,23,0)',
-                             font=dict(color='#cbd5e0'),
-                             title_font=dict(color='#ffffff'))
+                             font=dict(color='#cbd5e0', size=12),
+                             title_font=dict(color='#ffffff', size=13),
+                             xaxis_title='Confirmed Students',
+                             yaxis_title='',
+                             margin=dict(l=10, r=10, t=30, b=10),
+                             showlegend=False)
             st.plotly_chart(fig, use_container_width=True)
             
-            best = school_perf.iloc[0]
-            worst = school_perf.iloc[-1]
-            st.markdown(f"""
-            <div style="background: #141c2b; padding: 10px 14px; border-radius: 8px; margin-top: 8px; border: 1px solid #1a2332; font-size: 13px; color: #cbd5e0;">
-                🏆 <b style="color: #ffffff;">Best:</b> {best['School']} ({best['Conversion_Rate']}%) &nbsp;·&nbsp; 
-                📉 <b style="color: #ffffff;">Worst:</b> {worst['School']} ({worst['Conversion_Rate']}%)
-            </div>
-            """, unsafe_allow_html=True)
+            top = team_perf.iloc[0]
+            st.caption(f"🏆 Top Team: **{top['Team']}** with **{top['Confirmed']}** confirmed students")
 
 with col2:
-    st.markdown('<p class="subsection-header">Coach Performance</p>', unsafe_allow_html=True)
+    st.markdown('<p class="subsection-header">👨‍🏫 Coach Performance</p>', unsafe_allow_html=True)
     if "Admission Coach" in f.columns:
         coach_perf = conversion_by(f, "Admission Coach", min_samples=3)
         if len(coach_perf) > 0:
-            fig = px.bar(coach_perf, x='Admission Coach', y='Conversion_Rate',
-                         color='Conversion_Rate', color_continuous_scale='RdYlGn',
-                         text='Conversion_Rate', title='Coach Performance (Min 3 Apps)')
-            fig.update_traces(textposition='outside', texttemplate='%{text}%',
+            coach_perf = coach_perf.sort_values('Confirmed', ascending=False)
+            
+            fig = px.bar(coach_perf, x='Confirmed', y='Admission Coach',
+                         color='Confirmed', color_continuous_scale='Purples',
+                         text='Confirmed', title='Confirmed Students by Coach',
+                         orientation='h')
+            fig.update_traces(textposition='outside', texttemplate='%{text}',
                             marker=dict(line=dict(width=1, color='#0a0e17')))
-            fig.update_layout(height=380,
+            fig.update_layout(height=250,
                              paper_bgcolor='rgba(10,14,23,0)',
                              plot_bgcolor='rgba(10,14,23,0)',
-                             font=dict(color='#cbd5e0'),
-                             title_font=dict(color='#ffffff'))
+                             font=dict(color='#cbd5e0', size=12),
+                             title_font=dict(color='#ffffff', size=13),
+                             xaxis_title='Confirmed Students',
+                             yaxis_title='',
+                             margin=dict(l=10, r=10, t=30, b=10),
+                             showlegend=False)
             st.plotly_chart(fig, use_container_width=True)
             
-            if len(coach_perf) > 1:
-                gap = coach_perf.iloc[0]['Conversion_Rate'] - coach_perf.iloc[-1]['Conversion_Rate']
-                st.markdown(f"""
-                <div style="background: #1a1a0e; padding: 10px 14px; border-radius: 8px; margin-top: 8px; border: 1px solid #f6ad55; font-size: 13px; color: #f6ad55;">
-                    ⚠️ <b>Performance Gap:</b> {gap:.1f}% between top and bottom coaches
-                </div>
-                """, unsafe_allow_html=True)
+            top = coach_perf.iloc[0]
+            st.caption(f"🏆 Top Coach: **{top['Admission Coach']}** with **{top['Confirmed']}** confirmed students")
 
 st.divider()
 
@@ -838,12 +714,13 @@ if "Month" in f.columns and "Status_Clean" in f.columns:
         secondary_y=True
     )
     
-    fig.update_layout(title='Monthly Applications & Conversion Rate', height=380,
+    fig.update_layout(title='Monthly Applications & Conversion Rate', height=350,
                      xaxis_title='Month',
                      paper_bgcolor='rgba(10,14,23,0)',
                      plot_bgcolor='rgba(10,14,23,0)',
-                     font=dict(color='#cbd5e0'),
-                     title_font=dict(color='#ffffff'))
+                     font=dict(color='#cbd5e0', size=11),
+                     title_font=dict(color='#ffffff', size=14),
+                     margin=dict(l=20, r=20, t=40, b=20))
     fig.update_yaxes(title_text="Applications", secondary_y=False, color='#cbd5e0')
     fig.update_yaxes(title_text="Conversion Rate %", secondary_y=True, color='#cbd5e0')
     
@@ -854,7 +731,7 @@ st.divider()
 # ============================================
 # SECTION 6: LEAD SOURCE & GEOGRAPHIC
 # ============================================
-st.markdown('<h2 class="section-header"><span class="icon">📌</span> Lead Source & Geographic Analysis</h2>', unsafe_allow_html=True)
+st.markdown('<h2 class="section-header"><span class="icon">📌</span> Lead Source & Geographic</h2>', unsafe_allow_html=True)
 
 col1, col2 = st.columns(2)
 
@@ -862,19 +739,24 @@ with col1:
     st.markdown('<p class="subsection-header">Lead Source Performance</p>', unsafe_allow_html=True)
     if "Lead source" in f.columns:
         lead_perf = conversion_by(f, "Lead source", min_samples=2)
-        lead_perf = lead_perf.sort_values('Total', ascending=False).head(10)
+        lead_perf = lead_perf.sort_values('Confirmed', ascending=False).head(10)
         
         if len(lead_perf) > 0:
-            fig = px.bar(lead_perf, x='Lead source', y='Total', 
-                         color='Conversion_Rate', color_continuous_scale='RdYlGn',
-                         text='Conversion_Rate', title='Top 10 Lead Sources')
-            fig.update_traces(textposition='outside', texttemplate='%{text}%',
+            fig = px.bar(lead_perf, x='Confirmed', y='Lead source',
+                         color='Confirmed', color_continuous_scale='Blues',
+                         text='Confirmed', title='Top Lead Sources',
+                         orientation='h')
+            fig.update_traces(textposition='outside', texttemplate='%{text}',
                             marker=dict(line=dict(width=1, color='#0a0e17')))
-            fig.update_layout(height=350,
+            fig.update_layout(height=300,
                              paper_bgcolor='rgba(10,14,23,0)',
                              plot_bgcolor='rgba(10,14,23,0)',
-                             font=dict(color='#cbd5e0'),
-                             title_font=dict(color='#ffffff'))
+                             font=dict(color='#cbd5e0', size=11),
+                             title_font=dict(color='#ffffff', size=13),
+                             xaxis_title='Confirmed Students',
+                             yaxis_title='',
+                             margin=dict(l=10, r=10, t=30, b=10),
+                             showlegend=False)
             st.plotly_chart(fig, use_container_width=True)
 
 with col2:
@@ -884,13 +766,21 @@ with col2:
         state_data.columns = ['State', 'Count']
         state_data = state_data.head(10)
         
-        fig = px.bar(state_data, x='State', y='Count', color='Count',
-                     color_continuous_scale='Blues', title='Top 10 States')
-        fig.update_layout(height=350,
+        fig = px.bar(state_data, x='Count', y='State',
+                     color='Count', color_continuous_scale='Blues',
+                     text='Count', title='Top States by Applications',
+                     orientation='h')
+        fig.update_traces(textposition='outside', texttemplate='%{text}',
+                         marker=dict(line=dict(width=1, color='#0a0e17')))
+        fig.update_layout(height=300,
                          paper_bgcolor='rgba(10,14,23,0)',
                          plot_bgcolor='rgba(10,14,23,0)',
-                         font=dict(color='#cbd5e0'),
-                         title_font=dict(color='#ffffff'))
+                         font=dict(color='#cbd5e0', size=11),
+                         title_font=dict(color='#ffffff', size=13),
+                         xaxis_title='Applications',
+                         yaxis_title='',
+                         margin=dict(l=10, r=10, t=30, b=10),
+                         showlegend=False)
         st.plotly_chart(fig, use_container_width=True)
 
 st.divider()
@@ -898,7 +788,7 @@ st.divider()
 # ============================================
 # SECTION 7: DROP REASONS & QUALIFICATION
 # ============================================
-st.markdown('<h2 class="section-header"><span class="icon">❌</span> Drop Analysis & Student Profile</h2>', unsafe_allow_html=True)
+st.markdown('<h2 class="section-header"><span class="icon">❌</span> Drop Analysis</h2>', unsafe_allow_html=True)
 
 col1, col2 = st.columns(2)
 
@@ -916,12 +806,13 @@ with col1:
                      title=f'Drop Reasons (n={len(dropped_df)})',
                      color_discrete_sequence=['#63b3ed', '#48bb78', '#f6ad55', '#fc8181', '#b794f4', '#ed64a6'])
         fig.update_traces(textposition='inside', textinfo='percent+label',
-                         textfont=dict(color='#ffffff', size=12))
-        fig.update_layout(height=350,
+                         textfont=dict(color='#ffffff', size=11))
+        fig.update_layout(height=300,
                          paper_bgcolor='rgba(10,14,23,0)',
                          plot_bgcolor='rgba(10,14,23,0)',
-                         font=dict(color='#cbd5e0'),
-                         title_font=dict(color='#ffffff'))
+                         font=dict(color='#cbd5e0', size=11),
+                         title_font=dict(color='#ffffff', size=13),
+                         margin=dict(l=10, r=10, t=30, b=10))
         st.plotly_chart(fig, use_container_width=True)
     else:
         st.info("No dropped applications")
@@ -949,15 +840,20 @@ with col2:
         qual_impact['Conversion_Rate'] = (qual_impact['Confirmed'] / qual_impact['Total'] * 100).round(1)
         qual_impact = qual_impact.sort_values('Total', ascending=False)
         
-        fig = px.bar(qual_impact, x='Qualification_Group', y='Total',
+        fig = px.bar(qual_impact, x='Total', y='Qualification_Group',
                      color='Conversion_Rate', color_continuous_scale='Blues',
-                     text='Total', title='Students by Qualification')
-        fig.update_traces(textposition='outside')
-        fig.update_layout(height=300,
+                     text='Total', title='Students by Qualification',
+                     orientation='h')
+        fig.update_traces(textposition='outside', texttemplate='%{text}')
+        fig.update_layout(height=250,
                          paper_bgcolor='rgba(10,14,23,0)',
                          plot_bgcolor='rgba(10,14,23,0)',
-                         font=dict(color='#cbd5e0'),
-                         title_font=dict(color='#ffffff'))
+                         font=dict(color='#cbd5e0', size=11),
+                         title_font=dict(color='#ffffff', size=13),
+                         xaxis_title='Total Students',
+                         yaxis_title='',
+                         margin=dict(l=10, r=10, t=30, b=10),
+                         showlegend=False)
         st.plotly_chart(fig, use_container_width=True)
 
 st.divider()
@@ -965,7 +861,7 @@ st.divider()
 # ============================================
 # SECTION 8: DAYS ANALYSIS & AT-RISK
 # ============================================
-st.markdown('<h2 class="section-header"><span class="icon">⏱️</span> Time Analysis & At-Risk</h2>', unsafe_allow_html=True)
+st.markdown('<h2 class="section-header"><span class="icon">⏱️</span> Time Analysis</h2>', unsafe_allow_html=True)
 
 col1, col2 = st.columns(2)
 
@@ -978,15 +874,18 @@ with col1:
                           title=f"Distribution (n={len(days)})")
         fig.add_vline(x=days.median(), line_dash="dash", line_color="#fc8181", 
                      annotation_text=f"Median: {days.median():.0f}d",
-                     annotation_font=dict(color='#cbd5e0'))
+                     annotation_font=dict(color='#cbd5e0', size=11))
         fig.add_vline(x=days.mean(), line_dash="dash", line_color="#48bb78",
                      annotation_text=f"Mean: {days.mean():.0f}d",
-                     annotation_font=dict(color='#cbd5e0'))
-        fig.update_layout(height=350,
+                     annotation_font=dict(color='#cbd5e0', size=11))
+        fig.update_layout(height=300,
                          paper_bgcolor='rgba(10,14,23,0)',
                          plot_bgcolor='rgba(10,14,23,0)',
-                         font=dict(color='#cbd5e0'),
-                         title_font=dict(color='#ffffff'))
+                         font=dict(color='#cbd5e0', size=11),
+                         title_font=dict(color='#ffffff', size=13),
+                         xaxis_title='Days',
+                         yaxis_title='Number of Students',
+                         margin=dict(l=20, r=20, t=40, b=20))
         st.plotly_chart(fig, use_container_width=True)
 
 with col2:
@@ -1001,9 +900,9 @@ with col2:
             
             if available_cols:
                 at_risk_display = at_risk[available_cols].sort_values('Days', ascending=False)
-                st.dataframe(at_risk_display, use_container_width=True, height=300)
+                st.dataframe(at_risk_display, use_container_width=True, height=250)
                 st.markdown(f"""
-                <div class="drop-card drop-card-high" style="margin-top: 10px; background: #1a0a0a; border-color: #fc8181;">
+                <div class="drop-card drop-card-high" style="margin-top: 8px; background: #1a0a0a; border-color: #fc8181;">
                     🔴 <b>{len(at_risk)}</b> applicants pending for 60+ days
                 </div>
                 """, unsafe_allow_html=True)
@@ -1017,7 +916,7 @@ st.divider()
 # ============================================
 # SECTION 9: KEY INSIGHTS & RECOMMENDATIONS
 # ============================================
-st.markdown('<h2 class="section-header"><span class="icon">💡</span> Key Insights & Recommendations</h2>', unsafe_allow_html=True)
+st.markdown('<h2 class="section-header"><span class="icon">💡</span> Insights & Recommendations</h2>', unsafe_allow_html=True)
 
 insights = []
 recommendations = []
